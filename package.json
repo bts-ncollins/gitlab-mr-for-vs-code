@@ -1,10 +1,13 @@
 {
   "name": "gitlab-mr-for-vscode",
   "displayName": "GitLab MR for VS Code",
+  "icon": "media/gitlab-mr-vscode-icon.png",
+  "galleryBanner": { "color": "#13103b", "theme": "dark" },
   "description": "Create GitLab merge requests from native Source Control, with optional AI-assisted content.",
   "version": "0.1.0",
   "publisher": "ncollins",
   "license": "MIT",
+  "preview": true,
   "repository": { "type": "git", "url": "https://github.com/bts-ncollins/gitlab-mr-for-vs-code.git" },
   "bugs": { "url": "https://github.com/bts-ncollins/gitlab-mr-for-vs-code/issues" },
   "homepage": "https://github.com/bts-ncollins/gitlab-mr-for-vs-code#readme",

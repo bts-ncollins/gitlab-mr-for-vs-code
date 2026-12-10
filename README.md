@@ -2,11 +2,11 @@
 
 Create GitLab merge requests from the Source Control panel you already use, with optional AI-assisted titles and descriptions that you review before anything is sent.
 
-> **Status: pre-release (0.1.0).** Native Source Control creation passed live GitLab acceptance. Codex and Claude Code passed authenticated synthetic generation checks on Windows with the exact versions below. See [validation evidence](docs/validation.md) for platform and provider limits. There is no Marketplace release; install from a local VSIX.
+> **Status: preview (0.1.0).** Native Source Control creation passed live GitLab acceptance. Codex and Claude Code passed authenticated synthetic generation checks on Windows with the exact versions below. See [validation evidence](docs/validation.md) for platform and provider limits.
 
 ## What it does
 
-A small companion to the official GitLab extension. It adds one action to the built-in Git view and keeps everything else native:
+A small, independent companion to the official GitLab extension, not affiliated with or endorsed by GitLab. It adds one action to the built-in Git view and keeps everything else native:
 
 - **Native UI only.** A **Create Merge Request** button in the Source Control toolbar, plus **GitLab: Create Merge Request** in the Command Palette. Quick picks, input boxes and a modal confirmation. No separate SCM provider, webview or runtime framework.
 - **Built-in Git API.** Repository, branch and remote discovery use VS Code's Git extension, not shell parsing.
@@ -32,7 +32,7 @@ glab auth login --hostname gitlab.com   # or your self-hosted hostname
 
 ## Install
 
-There is no Marketplace listing. Build and install a local package:
+Build and install a local pre-release package:
 
 ```sh
 npm ci
