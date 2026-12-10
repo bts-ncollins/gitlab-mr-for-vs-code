@@ -1,0 +1,11 @@
+**
+!package.json
+!README.md
+!LICENSE
+!CHANGELOG.md
+!dist/extension.cjs
+!docs/providers.md
+!docs/validation.md
+!CONTRIBUTING.md
+!ROADMAP.md
+!media/gitlab-mr-vscode-icon.png

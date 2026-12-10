@@ -1,0 +1,60 @@
+{
+  "name": "gitlab-mr-for-vscode",
+  "displayName": "GitLab MR for VS Code",
+  "icon": "media/gitlab-mr-vscode-icon.png",
+  "galleryBanner": { "color": "#13103b", "theme": "dark" },
+  "description": "Create GitLab merge requests from native Source Control, with optional AI-assisted content.",
+  "version": "0.1.0",
+  "publisher": "ncollins",
+  "license": "MIT",
+  "preview": false,
+  "repository": { "type": "git", "url": "https://github.com/bts-ncollins/gitlab-mr-for-vs-code.git" },
+  "bugs": { "url": "https://github.com/bts-ncollins/gitlab-mr-for-vs-code/issues" },
+  "homepage": "https://github.com/bts-ncollins/gitlab-mr-for-vs-code#readme",
+  "keywords": ["gitlab", "merge request", "glab", "scm", "ai"],
+  "engines": { "vscode": "^1.110.0", "node": ">=22.12.0" },
+  "categories": ["SCM Providers"],
+  "main": "./dist/extension.cjs",
+  "extensionKind": ["workspace"],
+  "extensionDependencies": ["vscode.git"],
+  "capabilities": { "untrustedWorkspaces": { "supported": false, "description": "GitLab and AI operations execute installed CLI tools and require a trusted workspace." }, "virtualWorkspaces": false },
+  "contributes": {
+    "commands": [
+      { "command": "gitlabMr.create", "title": "Create Merge Request", "category": "GitLab", "icon": "$(git-pull-request-create)" },
+      { "command": "gitlabMr.selectAiProvider", "title": "Select AI Provider", "category": "GitLab" }
+    ],
+    "menus": { "scm/title": [{ "command": "gitlabMr.create", "when": "scmProvider == git && isWorkspaceTrusted", "group": "navigation@50" }] },
+    "configuration": {
+      "title": "GitLab MR",
+      "properties": {
+        "gitlabMr.glabPath": { "type": "string", "default": "glab", "scope": "machine", "description": "Path to the native GitLab CLI executable." },
+        "gitlabMr.codexPath": { "type": "string", "default": "codex", "scope": "machine", "description": "Path to the native Codex CLI executable." },
+        "gitlabMr.claudePath": { "type": "string", "default": "claude", "scope": "machine", "description": "Path to the native Claude Code CLI executable." },
+        "gitlabMr.clinePath": { "type": "string", "default": "cline", "scope": "machine", "description": "Path to the Cline executable for capability discovery." },
+        "gitlabMr.contextLimit": { "type": "integer", "default": 64000, "minimum": 8000, "maximum": 256000, "description": "Maximum characters in the redacted generation context." },
+        "gitlabMr.generationTimeoutSeconds": { "type": "integer", "default": 120, "minimum": 10, "maximum": 600, "description": "Maximum AI generation duration." },
+        "gitlabMr.excludePatterns": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Additional file globs to exclude from AI context (* and ** supported)." },
+        "gitlabMr.instructionsPath": { "type": "string", "default": ".gitlab/mr-generation.md", "description": "Optional tracked project generation instructions, read from the source commit." }
+      }
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "test": "vitest run",
+    "test:integration": "npm run build && node scripts/test-integration.mjs",
+    "vscode:prepublish": "npm run check && npm run build",
+    "package": "node scripts/package.mjs"
+  },
+  "overrides": { "@vscode/vsce": { "minimatch": "11.0.12" } },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "1.110.0",
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
