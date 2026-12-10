@@ -7,7 +7,7 @@
   "version": "0.1.0",
   "publisher": "ncollins",
   "license": "MIT",
-  "preview": true,
+  "preview": false,
   "repository": { "type": "git", "url": "https://github.com/bts-ncollins/gitlab-mr-for-vs-code.git" },
   "bugs": { "url": "https://github.com/bts-ncollins/gitlab-mr-for-vs-code/issues" },
   "homepage": "https://github.com/bts-ncollins/gitlab-mr-for-vs-code#readme",
