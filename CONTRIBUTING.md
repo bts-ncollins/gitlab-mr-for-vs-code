@@ -45,7 +45,7 @@ Layout:
 ## Before you open a merge request
 
 1. Run `npm run check`, `npm test`, `npm run test:integration` and `npm run package`. CI runs these on Linux, Windows and macOS.
-2. Add or extend tests for plausible regressions (see below).
+2. Add or extend tests for plausible regressions (see below). For user-visible changes, walk the relevant cases in [docs/testing-guide.html](docs/testing-guide.html) (open it in a browser) against a disposable GitLab project.
 3. Update `README.md`, `docs/` and `CHANGELOG.md` when behaviour, settings or provider status changes.
 4. State in the MR which platforms and live services you did **not** test.
 
